@@ -1,36 +1,229 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wayne Q. — Front-end & Python developer</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayne Q. — Front-end development &amp; Python automation</title>
+<meta name="description" content="Explore Wayne’s interactive product pages, CSV automation and browser tools. Try live examples, download a sample report and see what to send for a quote.">
+<meta name="theme-color" content="#f8f8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%232244ed'/%3E%3Cpath d='M20 5v30M5 20h30M9 9l22 22M31 9L9 31' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:auto;width:min(1180px,90%);background:#f7f6f1;color:#191b1b;font:17px/1.55 Arial,sans-serif}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav,footer{padding:26px 0}nav{border-bottom:1px solid #cbccc5}a{color:inherit;text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}nav strong{font-size:22px;letter-spacing:-1px}nav strong:before{content:'✳';color:#2349f7;margin-right:9px}nav div{display:flex;gap:24px;font-size:15px}.hero,article{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;padding:70px 0}h1,h2,h3{letter-spacing:-.065em;line-height:1.02;margin:20px 0;font-weight:600}h1{font-size:clamp(54px,6.5vw,94px)}h2{font-size:clamp(40px,5vw,72px)}h3{font-size:clamp(31px,3.4vw,52px)}em{font-family:Georgia,serif;font-weight:400;color:#2349f7}p{max-width:48ch;color:#505452}small,label{font:12px/1.6 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}.btn,button{display:inline-block;border:none;border-radius:30px;background:#191b1b;color:white;font:600 14px Arial;padding:15px 22px;cursor:pointer}.btn:hover,button:hover{background:#2349f7}.hero .btn{margin-top:16px}.art{position:relative;background:#2146f4;color:white;border-radius:22px;overflow:hidden}.art small{position:absolute;top:22px;left:24px}.art button{position:absolute;bottom:20px;right:20px;background:white;color:#191b1b}canvas{display:block;width:100%;aspect-ratio:1}section,article,footer{border-top:1px solid #b9bcb7}section{padding-top:42px}article{grid-template-columns: .9fr 1.1fr;padding:52px 0}article small{color:#2349f7}.demo{padding:clamp(18px,3vw,40px);background:#e4e7e1;border-radius:18px}textarea,output,pre{display:block;width:100%;padding:16px;margin:12px 0 18px;border:0;border-radius:10px;font:14px/1.6 Consolas,monospace;background:white;resize:vertical}output{white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#212528;color:#caffae;overflow:auto}#poster{background:#d1fb74;color:#17191a;border-radius:12px;padding:26px;margin-bottom:24px;overflow:hidden}#poster b{display:block;font-size:clamp(38px,6vw,88px);line-height:1.05;letter-spacing:-.08em;margin:32px 0;overflow-wrap:anywhere}input{accent-color:#2349f7;max-width:100%}input[type=text]{border:0;padding:12px;width:100%;margin:6px 0 14px;font-size:16px;border-radius:8px}#services{padding-bottom:48px}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.services b{font-size:21px}footer{font-size:14px}@media(max-width:760px){.hero,article,.services{grid-template-columns:1fr;gap:32px;padding:36px 0}nav div{gap:12px}nav strong{font-size:18px}body{font-size:16px}.services{padding:0;gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--ink:#171917;--muted:#525754;--blue:#203ff0;--rule:#d4d6ce;--paper:#f8f8f4}
+*{box-sizing:border-box}
+html{scroll-padding-top:24px}
+body{margin:auto;background:var(--paper);color:var(--ink);font:17px/1.55 Arial,Helvetica,sans-serif;width:min(1220px,90%)}
+nav,footer,.row,.actions,.picker,.brand,.pill,.tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+nav,footer,.row{justify-content:space-between}
+nav,footer{padding:21px 0}
+nav{border-bottom:1px solid var(--rule);font-size:15px}
+nav .actions{gap:32px}
+.brand{font-size:23px;letter-spacing:-1.1px;font-weight:700;gap:10px}
+.brand svg{width:26px;color:var(--blue)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--blue)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+:focus-visible{outline:3px solid #eb7116;outline-offset:4px}
+.pill{display:inline-flex;justify-content:center;background:var(--ink);color:white;font:600 15px/1.2 Arial,sans-serif;gap:14px;padding:16px 23px;border-radius:40px;min-height:46px;transition:background .2s}
+.pill:hover{color:white;background:var(--blue)}
+.arrow{font:20px/1 Arial}
+nav .pill,.mini{font-size:14px;padding:12px 19px;min-height:42px}
+.textlink{font-size:15px;font-weight:600;border-bottom:1px solid currentColor;padding:4px 0}
+.textlink:hover{color:var(--blue)}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.063em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,6.45vw,90px);margin:24px 0}
+h2{font-size:clamp(42px,4.65vw,64px)}
+h3{font-size:clamp(33px,3.35vw,48px);margin:18px 0}
+h4{font-size:21px;line-height:1.2;letter-spacing:-.04em}
+p{color:var(--muted);max-width:47ch}
+em{color:var(--blue);font:italic 1.04em/1.06 Georgia,serif;letter-spacing:-.06em}
+small,.mono,label,.note{font:12px/1.45 "Courier New",monospace;text-transform:uppercase;letter-spacing:.075em}
+.hero,article,.contact{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.hero{padding:clamp(42px,5.3vw,78px) 0;grid-template-columns:1.04fr 1fr;gap:4%}
+.hero p{font-size:clamp(17px,1.45vw,20px);max-width:43ch}
+.hero .actions{margin-top:34px;gap:26px}
+.hero small,.eyebrow{display:flex;align-items:center;gap:10px}
+.hero small:before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.art{position:relative;color:white;background:radial-gradient(ellipse at 30% 0%,#416aff,#1d3df2 58%,#0d24ab);border-radius:24px;overflow:hidden;isolation:isolate}
+canvas{display:block;width:100%;height:auto}
+.art .row{position:absolute;top:0;left:0;width:100%;padding:22px 24px}
+.tools{position:absolute;bottom:18px;right:20px;left:20px;justify-content:space-between;gap:4px}
+.art button{border-radius:30px;background:#10278791;border:1px solid #ffffff70;color:white;font-size:13px;padding:11px 16px;min-height:42px}
+.art button:hover{background:white;color:var(--ink)}
+section,article,footer{border-top:1px solid var(--rule)}
+.sectionhead{padding:44px 0 34px;align-items:baseline}
+article{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding:55px 0}
+article:nth-of-type(2){grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+article:nth-of-type(2) .intro{order:1}
+.intro small,.eyebrow{color:var(--blue);font-weight:bold}
+.deliver{font-size:15px;border-left:2px solid #b8c1fc;padding-left:16px;margin:24px 0}
+.deliver b{color:var(--ink);display:block;margin-bottom:4px}
+details{margin-top:18px;font-size:15px}
+summary{cursor:pointer;font-weight:600}
+details pre{max-height:330px;overflow:auto;white-space:pre;font-size:13px;padding:14px;background:#202322;color:#efffea;border-radius:10px}
+details p{margin-top:10px}
+.demo{background:#e7eae6;border-radius:20px;padding:clamp(18px,2.6vw,40px)}
+.sheet{background:#fff;border-radius:13px;padding:clamp(15px,1.9vw,28px);box-shadow:0 7px 22px #1524140a}
+.tabs{display:flex;gap:2px;padding:4px;background:#eff1ed;border-radius:9px}
+.tabs button{padding:9px 14px;border-radius:6px;font-size:14px;flex:1}
+.tabs button[aria-pressed=true]{color:white;background:#222923}
+.sub{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0 20px;text-align:left}
+td,th{padding:9px 4px;border-bottom:1px solid #e7e9e5}
+td{height:41px}
+th{font-size:12px;color:#606661;font-weight:500}
+th:last-child,td:last-child{text-align:right}
+.dataset{min-height:336px}
+.duplicate{background:#fff0dc;color:#903700}
+#summary{font-size:14px;font-weight:600}
+#sample dl{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 24px}
+#sample dt{font-size:14px;color:#4f554f}
+#sample dd{font-size:34px;letter-spacing:-.05em;line-height:1.14;margin:0;font-weight:600}
+#sample dl div:last-child dd{color:#1539df}
+#product{background:#efe9df}
+#product svg{display:block;width:100%;height:auto}
+#product .mono{font-weight:bold}
+.picker{gap:10px}
+.swatch{background:var(--color);width:35px;height:35px;border:3px solid #efe9df;border-radius:50%;box-shadow:0 0 0 1px #0002}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.swatch:focus-visible{outline-offset:5px}
+input,textarea{display:block;border:1px solid #0002;border-radius:8px;padding:11px 12px;width:100%;background:white;font-size:16px}
+#product label{display:block;margin:20px 0 6px}
+#cleaner{background:#e5e9fb}
+textarea,output{font:15px/1.55 Consolas,monospace;display:block;border-radius:9px;margin:9px 0;padding:13px;border:none;resize:vertical}
+output{white-space:pre-wrap;overflow-wrap:anywhere;max-height:210px;overflow:auto;background:#fff;min-height:53px}
+#cleaner .row{gap:10px}
+#cleaner button{font-size:14px}
+#cleaner .actions{gap:16px;margin-top:18px}
+#count{font-size:14px;min-height:22px;display:block;margin:12px 0}
+#services{padding:58px 0}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:35px}
+.services h4{margin:13px 0}
+.services p{font-size:16px}
+.contact{background:#142fcf;color:white;border-radius:22px;padding:clamp(26px,4vw,60px);margin-bottom:46px}
+.contact p{color:#f5f6ff;margin:15px 0 22px}
+.contact h2{max-width:11ch}
+.contact .pill{background:#fff;color:#181927}
+.contact .pill:hover{background:#e4ff85}
+footer{font-size:14px}
+@media(max-width:960px){
+body{width:92%}.hero .actions{gap:15px}.art .row{padding:14px 18px}article,article:nth-of-type(2){gap:4%}
+.hero small,small{font-size:11px}.hero .pill{font-size:14px;padding:14px 16px}.demo{padding:18px}.hero .textlink{font-size:14px}
+}
+@media(max-width:780px){
+body{width:min(90%,590px);font-size:16px}
+.hero,article,article:nth-of-type(2),.contact,.services{grid-template-columns:minmax(0,1fr);gap:28px}
+article:nth-of-type(2) .intro{order:initial}
+nav .actions{gap:15px}nav,footer{padding:16px 0}nav{font-size:14px}
+.brand{font-size:20px;gap:6px}.brand svg{width:21px}
+.hero{padding:46px 0 34px}h1{font-size:clamp(44px,11.8vw,72px);margin:19px 0}.hero .actions{margin-top:24px;gap:20px}
+article,#services{padding:36px 0}.sectionhead{padding:30px 0 22px;gap:10px}
+.tools{bottom:12px;left:13px;right:13px}.art button{font-size:12px;padding:9px 13px}
+.contact{gap:5px;margin-bottom:28px}.contact h2{max-width:none}p{max-width:unset}
+}
+@media(max-width:540px){
+nav .services-link{display:none}nav .pill{padding:10px 14px;gap:6px;font-size:13px}
+#sample{padding:16px 10px}#sample dl{padding:0 6px;margin-bottom:14px}
+#sample dt{font-size:12px}#sample dd{font-size:29px}
+.sheet{padding:12px}table{font-size:13px}td,th{padding:8px 3px}td{height:38px}.dataset{min-height:310px}
+#product .row{gap:10px}.picker{gap:8px}.swatch{width:32px;height:32px}
+}
+@media(max-width:385px){
+nav .projects-link{display:none}.hero .actions{gap:10px}.hero .pill{padding:13px 12px;gap:6px}
+.art .mono{font-size:10px}.art .row{padding:10px 14px}.tools{bottom:8px}.art button{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<nav id="top"><strong>Wayne Q.</strong><div><a href="#work">Projects</a><a href="#services">Services</a></div></nav>
-<main><div class="hero"><div><small>Front-end developer / Python automation</small>
-<h1>Web interfaces<br>and <em>smarter</em><br>workflows.</h1>
-<p>I'm Wayne. I build interactive websites and Python tools that take repetitive spreadsheet work off your hands.</p>
-<a class="btn" href="#work">Try my projects &nbsp; ↓</a></div>
-<div class="art"><small>01 / Generative study</small><canvas width="1100" height="1100" aria-label="An animated knotted ribbon made of fine white rings"></canvas><button id="motion">Pause Ⅱ</button></div></div>
-<section id="work"><div class="row"><h2>Selected work</h2><small>Independent projects / 01–03</small></div>
-<article><div><small>01 / JavaScript · Canvas</small><h3>Form in motion</h3><p>The artwork above draws a continuous knot from hundreds of rings. This companion layout lets you try different headlines and color combinations for a campaign page without editing code.</p><p>Change the text or drag the slider to preview a new direction.</p></div>
-<div class="demo"><div id="poster">✳ &nbsp; DESIGN FESTIVAL <b id="headline">Open Form</b>EXHIBITION &nbsp; / &nbsp; VOL. 01</div><label for="copy">Headline</label><input type="text" id="copy" maxlength="32" value="Open Form"><div class="row"><label for="hue">Background hue</label><input type="range" id="hue" min="0" max="360" value="79"></div></div></article>
-<article><div><small>02 / Browser tools · Data quality</small><h3>List cleaner</h3><p>Messy exports often contain duplicate entries and stray spaces. This tool trims each line and keeps the first spelling of each item, ignoring case.</p><p>Paste a list with one item per line. Processing stays in your browser.</p></div>
-<div class="demo"><label for="raw">Input list</label><textarea id="raw" rows="5">  North Studio
+</head>
+<body>
+<nav id="top" aria-label="Main">
+<a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path stroke="currentColor" stroke-width="4.7" d="M16 0v32M0 16h32M4.7 4.7l22.6 22.6M4.7 27.3L27.3 4.7"/></svg>Wayne Q.</a>
+<div class="actions"><a class="projects-link" href="#work">Work</a><a class="services-link" href="#services">Process</a><a class="pill" href="#contact">Start a project <span aria-hidden="true" class="arrow">↘</span></a></div>
+</nav>
+<main>
+<div class="hero"><div>
+<small>Wayne Q. / Independent developer</small>
+<h1>Custom websites<br>&amp; <em>Python tools.</em></h1>
+<p>I build interactive product pages and automate repetitive Excel and CSV tasks. Try a working example below, then tell me what you need.</p>
+<div class="actions"><a class="pill" href="#work">Explore demos <span class="arrow" aria-hidden="true">↓</span></a><a class="textlink" href="https://www.fiverr.com/wayneqw" target="_blank" rel="noopener">Fiverr profile ↗</a></div></div>
+<div class="art"><div class="row"><span class="mono">Live canvas</span><span class="mono" id="shape" aria-live="polite">01 / Knot</span></div>
+<canvas width="1200" height="1060" aria-label="Animated geometric sculpture drawn with white rings"></canvas>
+<div class="tools"><button id="change">Change shape ↻</button><button id="motion">Pause Ⅱ</button></div></div></div>
+<section id="work"><div class="row sectionhead"><h2>Selected work</h2><small>Independent projects</small></div>
+<article><div class="intro"><small>01 / Python · CSV automation</small>
+<h3>Weekly sales report</h3>
+<p>Two weekly exports share some of the same orders. Compare the source rows with the merged report to see which duplicates disappear. Download the result to check it in Excel.</p>
+<p class="deliver"><b>What you get</b>A reusable Python script, a sample report and instructions for running it on your next batch.</p>
+<button id="download" class="textlink">Download Python script ↓</button>
+<details><summary>Preview Python source</summary><pre id="sourcecode" tabindex="0" aria-label="Source code for merge.py"></pre></details>
+<details><summary>How to run the script</summary><p>Save merge.py beside a folder named <code>exports</code>. Add UTF-8 CSV files with identical headers. From the script directory, run <code>python merge.py</code> with Python 3.8 or later.</p><p>Only exact duplicate rows are removed. Conflicting versions of an order are kept for review. The script stops if columns differ or merged.csv already exists.</p></details></div>
+<div class="demo" id="sample">
+<dl><div><dt>Source rows</dt><dd>7</dd></div><div><dt>Duplicates</dt><dd>2</dd></div><div><dt>Final orders</dt><dd>5</dd></div></dl>
+<div class="sheet"><div class="tabs" role="group" aria-label="Sample sales data"><button id="before" aria-pressed="true">Before</button><button id="after" aria-pressed="false">After</button></div>
+<div class="dataset"><table aria-label="Sample orders"><thead><tr><th>Order</th><th>Item</th><th id="source">File</th><th>USD</th></tr></thead><tbody id="orders"></tbody></table></div>
+<div class="row"><span id="summary" role="status"></span><button id="report" class="textlink">Get merged CSV ↓</button></div></div></div></article>
+<article><div class="intro"><small>02 / Front-end · Product configurator</small>
+<h3>Custom speaker preview</h3>
+<p>Let shoppers see their choices before they order. Pick a finish and type a short engraving to preview a personalized speaker. This concept uses scalable vector artwork that stays sharp on mobile.</p>
+<p class="deliver"><b>What you get</b>A responsive product section with custom options, live previews and editable front-end source files.</p>
+<a class="textlink" href="#contact">Discuss a product page ↘</a></div>
+<div class="demo" id="product"><div class="row"><b>Forma Audio</b><span class="mono">Concept / S–01</span></div>
+<svg viewBox="0 0 540 300" role="img" aria-label="Portable speaker with a customizable finish and inscription" id="speaker" style="color:#d9562e">
+<defs>
+<linearGradient id="shade" x2=".9" y2="1"><stop stop-color="white" stop-opacity=".53"/><stop offset=".34" stop-color="white" stop-opacity=".04"/><stop offset=".8" stop-opacity=".14"/><stop offset="1" stop-opacity=".4"/></linearGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="white" stop-opacity=".32"/><stop offset=".12" stop-color="white" stop-opacity="0"/><stop offset=".78" stop-opacity=".13"/><stop offset="1" stop-opacity=".45"/></linearGradient>
+<linearGradient id="plate" x2="1" y2=".4"><stop stop-color="#faf7e9"/><stop offset=".45" stop-color="#cac4b7"/><stop offset=".53" stop-color="#ece8df"/><stop offset="1" stop-color="#bbb5ac"/></linearGradient>
+<pattern id="holes" width="6" height="10" patternUnits="userSpaceOnUse"><path stroke="white" opacity=".34" stroke-width="3.7" stroke-linecap="round" d="M1.5 3.4h.01M4.5 8.4h.01"/><path stroke="#100904" opacity=".83" stroke-width="3.4" stroke-linecap="round" d="M1.5 2.7h.01M4.5 7.7h.01"/></pattern>
+<filter id="blur" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+<rect id="body" x="73" y="53" width="388" height="200" rx="54"/>
+<rect id="face" x="91" y="70" width="352" height="166" rx="40"/>
+</defs>
+<ellipse cx="285" cy="259" rx="198" ry="11" fill="#352117" opacity=".25" filter="url(#blur)"/>
+<ellipse cx="266" cy="255" rx="160" ry="5" fill="#26140a" opacity=".55" filter="url(#blur)"/>
+<path d="M411 69C450 12 510 27 486 67L456 106" stroke="#3c3026" stroke-width="11" fill="none"/>
+<g fill="#2c211c"><rect x="121" y="239" width="51" height="19" rx="7"/><rect x="358" y="239" width="51" height="19" rx="7"/></g>
+<g fill="currentColor">
+<rect x="77" y="43" width="388" height="202" rx="56"/>
+<rect x="77" y="43" width="388" height="202" rx="56" fill="url(#shade)"/>
+<rect x="217" y="37" width="29" height="8" rx="4"/><rect x="254" y="37" width="29" height="8" rx="4"/><rect x="291" y="37" width="29" height="8" rx="4"/>
+<use href="#body"/><use href="#body" fill="url(#rim)" stroke="white" stroke-opacity=".32"/>
+<use href="#face" stroke="#160600" stroke-opacity=".35" stroke-width="3"/>
+<use href="#face" fill="url(#holes)"/><use href="#face" fill="url(#shade)"/></g>
+<rect x="194" y="130" width="146" height="46" rx="8" fill="#201511" opacity=".6"/>
+<rect x="194" y="127" width="146" height="46" rx="8" fill="url(#plate)"/>
+<text x="267" y="155" font-family="Arial,sans-serif" font-weight="bold" font-size="16" fill="#27221b" text-anchor="middle" id="engraved">WAYNE</text>
+</svg>
+<div class="row"><div class="picker" role="group" aria-label="Speaker color">
+<button class="swatch" style="--color:#d9562e" aria-label="Paprika" aria-pressed="true"></button>
+<button class="swatch" style="--color:#3348be" aria-label="Cobalt" aria-pressed="false"></button>
+<button class="swatch" style="--color:#829878" aria-label="Sage" aria-pressed="false"></button>
+<button class="swatch" style="--color:#343538" aria-label="Graphite" aria-pressed="false"></button></div>
+<span id="finish" role="status">Paprika</span></div>
+<label for="engraving">Engraving · up to 10 characters</label><input type="text" id="engraving" maxlength="10" value="WAYNE" autocomplete="off"></div></article>
+<article><div class="intro"><small>03 / JavaScript · Browser utility</small><h3>List cleaner</h3>
+<p>Preparing a list for an import? Paste one item per line. The tool trims spaces, skips empty lines and keeps the first spelling of each item, ignoring letter case.</p>
+<p class="deliver"><b>What you get</b>A browser tool tailored to your cleanup rules. This demo processes text locally and sends nothing to a server.</p>
+<a class="textlink" href="#contact">Discuss a custom tool ↘</a></div>
+<div class="demo" id="cleaner">
+<div class="row"><label for="raw">Original list</label><button class="textlink" id="reset">Load sample</button></div>
+<textarea id="raw" rows="5" spellcheck="false" autocomplete="off">  North Studio
 River Works
 north studio
 Field Lab
-River Works </textarea><div class="row"><button id="clean">Clean list →</button><span id="count" role="status"></span></div><output id="out"></output></div></article>
-<article><div><small>03 / Python · CSV automation</small><h3>Weekly merge</h3><p>A reusable script combines weekly CSV exports, drops identical rows and flags mismatched headers. It uses only the Python standard library.</p><p>Put the script beside a folder named <strong>exports</strong> containing UTF-8 CSV files with matching columns. Run it with Python 3 from that directory. It creates a new merged.csv and leaves the originals intact.</p><button id="download">Download Python script ↓</button></div>
-<div class="demo"><small>Example run / sample data</small><pre>$ python merge.py
-
-exports/
-  week-01.csv    3 rows
-  week-02.csv    4 rows
-
-7 rows read
-2 duplicates removed
-5 rows saved to merged.csv</pre></div></article></section>
-<section id="services"><h2>How I can help</h2><div class="services"><div><b>Front-end development</b><p>Responsive landing pages, interactive forms and custom animations for desktop and mobile.</p></div><div><b>Python automation</b><p>Scripts to batch-process files, clean CSV exports and prepare repeatable reports.</p></div><div><b>Project handover</b><p>I use AI to assist with code and review the output against sample inputs. Deliverables can include source files, test cases and setup instructions.</p></div></div></section></main>
-<footer>Wayne Q. &nbsp; / &nbsp; Independent developer<a href="#top">Back to top ↑</a></footer>
+River Works </textarea>
+<div class="row"><label for="out">Cleaned list</label><span id="count" role="status"></span></div>
+<output id="out" for="raw"></output>
+<div class="actions"><button id="copy" class="pill mini">Copy result</button><button id="clear" class="textlink">Clear</button><span class="sub" role="status" id="feedback"></span></div></div></article></section>
+<section id="services"><h2>How we’ll work</h2>
+<div class="services"><div><small>01 / Scope</small><h4>Define the result</h4><p>Send a reference page or an anonymized sample file. We’ll agree on the output, price and timeline before starting.</p></div>
+<div><small>02 / Review</small><h4>Try a working version</h4><p>Review a live preview or a sample report. I use AI to help write code, then check the results against our agreed examples.</p></div>
+<div><small>03 / Handover</small><h4>Use it independently</h4><p>Receive the agreed files with setup notes. For recurring tasks, I’ll explain how to run the tool on your next batch.</p></div></div></section>
+<section class="contact" id="contact"><h2>What can I build for you?</h2>
+<div><h4>Send a project brief on Fiverr</h4><p>Tell me what you have, what you want to change and when you need it. For data projects, use fictional sample rows and leave out any private details.</p>
+<a href="https://www.fiverr.com/wayneqw" class="pill" target="_blank" rel="noopener">View @wayneqw on Fiverr <span aria-hidden="true" class="arrow">↗</span></a></div></section>
+</main>
+<footer><span>Wayne Q. · Independent developer</span><a href="#top">Back to top ↑</a></footer>
 <script type="text/plain" id="python">from pathlib import Path
 import csv
 
@@ -63,18 +256,131 @@ print(total - len(rows), "duplicates removed")
 print(len(rows), "rows saved to merged.csv")
 </script>
 <script>
-const $=s=>document.querySelector(s);
-$('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#python').textContent],{type:'text/plain'}));a.download='merge.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('#copy').oninput=e=>$('#headline').textContent=e.target.value||'Open Form';
-$('#hue').oninput=e=>$('#poster').style.background='hsl('+e.target.value+' 92% 72%)';
-$('#clean').onclick=()=>{const seen=new Set(),items=$('#raw').value.split('\n').map(x=>x.trim()).filter(Boolean),list=items.filter(x=>{const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});$('#out').textContent=list.join('\n')||'No items';$('#count').textContent=list.length+' kept · '+(items.length-list.length)+' removed'};
-$('#clean').click();
-const ctx=$('canvas').getContext('2d'),{sin,cos,PI}=Math;
-let live=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,last=0;
-function draw(){ctx.clearRect(0,0,1100,1100);ctx.lineWidth=1.8;
-for(let i=0;i<440;i++){let t=i*PI/220,r=293+85*cos(3*t+phase),a=2*t+phase*.19,x=550+r*cos(a),y=550+r*sin(a),z=sin(3*t+phase);
-ctx.strokeStyle='rgba(255,255,246,'+(.58+.37*z)+')';ctx.beginPath();ctx.ellipse(x,y,110+32*z,64+22*z,a+t,0,2*PI);ctx.stroke()}}
-function tick(ms){if(!live)return;if(ms-last>32){phase+=.009;draw();last=ms}requestAnimationFrame(tick)}
-function start(){draw();$('#motion').textContent=live?'Pause Ⅱ':'Play ▷';if(live)requestAnimationFrame(tick)}
-$('#motion').onclick=()=>{live=!live;start()};start()
-</script></html>
+'use strict';
+const $ = s => document.querySelector(s);
+function saveFile(text, name, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$('#sourcecode').textContent = $('#python').textContent;
+$('#download').onclick = () => saveFile($('#python').textContent, 'merge.py', 'text/plain;charset=utf-8');
+
+const rows = [
+  ['1041','Lamp',68], ['1042','Tray',24], ['1043','Vase',39],
+  ['1042','Tray',24], ['1043','Vase',39], ['1044','Clock',52], ['1045','Bowl',19]
+];
+const seen = new Set();
+const orders = rows.map((row,i) => {
+  const key = JSON.stringify(row);
+  const duplicate = seen.has(key);
+  seen.add(key);
+  return {row, duplicate, file:i < 3 ? 'Wk 1' : 'Wk 2'};
+});
+const merged = orders.filter(o => !o.duplicate);
+function renderOrders(clean) {
+  $('#before').setAttribute('aria-pressed', !clean);
+  $('#after').setAttribute('aria-pressed', clean);
+  $('#source').hidden = clean;
+  $('#orders').replaceChildren();
+  for (const {row:[id,item,price], file,duplicate} of (clean ? merged : orders)) {
+    const tr = $('#orders').insertRow();
+    if (duplicate) tr.className = 'duplicate';
+    const cells = clean ? [id,item,price] : [id,item,duplicate ? file+' *' : file,price];
+    for (const value of cells) tr.insertCell().textContent = value;
+  }
+  $('#summary').textContent = clean ? '5 orders · $' + merged.reduce((sum,o) => sum + o.row[2],0) + ' total' : '* Repeated rows';
+}
+$('#before').onclick = () => renderOrders(false);
+$('#after').onclick = () => renderOrders(true);
+renderOrders(false);
+$('#report').onclick = () => saveFile('Order,Item,USD\r\n' + merged.map(o=>o.row.join(',')).join('\r\n')+'\r\n','sample-report.csv','text/csv;charset=utf-8');
+
+const swatches = document.querySelectorAll('.swatch');
+for (const button of swatches) button.onclick = () => {
+  for (const other of swatches) other.setAttribute('aria-pressed', other === button);
+  $('#speaker').style.color = button.style.getPropertyValue('--color');
+  $('#finish').textContent = button.getAttribute('aria-label');
+};
+const engrave = () => {
+  const text = $('#engraving').value.trim();
+  $('#engraved').textContent = text;
+  $('#engraved').setAttribute('font-size', Math.min(16,120 / Math.max(text.length,1)));
+};
+$('#engraving').oninput = engrave;
+engrave();
+
+const raw = $('#raw'), sample = raw.defaultValue;
+function cleanList() {
+  const unique = new Map();
+  const items = raw.value.split('\n').map(s=>s.trim()).filter(Boolean);
+  for (const item of items) {
+    const key = item.toLowerCase();
+    if (!unique.has(key)) unique.set(key,item);
+  }
+  $('#out').textContent = [...unique.values()].join('\n');
+  $('#copy').disabled = !unique.size;
+  $('#copy').style.opacity = unique.size ? 1 : .45;
+  $('#count').textContent = unique.size+' kept · '+(items.length - unique.size)+(items.length-unique.size===1?' duplicate':' duplicates');
+  $('#feedback').textContent = '';
+}
+raw.oninput = cleanList;
+$('#reset').onclick = () => { raw.value = sample; cleanList(); };
+$('#clear').onclick = () => { raw.value = ''; cleanList(); raw.focus(); };
+$('#copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('#out').textContent);
+    $('#feedback').textContent = 'Copied';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents($('#out'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $('#feedback').textContent = 'Copy the selected text manually.';
+  }
+};
+cleanList();
+
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+const {sin,cos,PI} = Math;
+let mode=0, phase=0, frame=0, last=0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let live=!reduced.matches;
+function draw() {
+  ctx.clearRect(0,0,1200,1060);
+  ctx.lineWidth=1.95;
+  for(let i=0;i<390;i++){
+    const t=i*PI/195, n=[3,2,5][mode], u=n*t+phase;
+    const r=[294,282,296][mode]+[75,115,61][mode]*cos(u);
+    const a=(mode===0?2:1)*t+phase*.12-.42, z=sin(u);
+    ctx.strokeStyle='rgba(255,255,248,'+(.61+.34*z)+')';
+    ctx.beginPath();
+    ctx.ellipse(600+1.09*r*cos(a),530+.91*r*sin(a),104+32*z,58+23*z,a+t,0,2*PI);
+    ctx.stroke();
+  }
+}
+function tick(time) {
+  if(time-last>33){phase+=.009;draw();last=time}
+  frame=requestAnimationFrame(tick);
+}
+function animate() {
+  cancelAnimationFrame(frame);
+  $('#motion').textContent=live?'Pause Ⅱ':'Play ▷';
+  draw();
+  if(live&&!document.hidden) frame=requestAnimationFrame(tick);
+}
+$('#motion').onclick=()=>{live=!live;animate()};
+$('#change').onclick=()=>{
+  mode=(mode+1)%3;
+  $('#shape').textContent=['01 / Knot','02 / Orbit','03 / Bloom'][mode];
+  draw();
+};
+reduced.addEventListener('change',()=>{live=!reduced.matches;animate()});
+document.addEventListener('visibilitychange',animate);
+animate();
+</script>
+</body>
+</html>
