@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayne Q. — Front-end & Python developer</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:auto;width:min(1180px,90%);background:#f7f6f1;color:#191b1b;font:17px/1.55 Arial,sans-serif}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav,footer{padding:26px 0}nav{border-bottom:1px solid #cbccc5}a{color:inherit;text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}nav strong{font-size:22px;letter-spacing:-1px}nav strong:before{content:'✳';color:#2349f7;margin-right:9px}nav div{display:flex;gap:24px;font-size:15px}.hero,article{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:6%;padding:70px 0}h1,h2,h3{letter-spacing:-.065em;line-height:1.02;margin:20px 0;font-weight:600}h1{font-size:clamp(54px,6.5vw,94px)}h2{font-size:clamp(40px,5vw,72px)}h3{font-size:clamp(31px,3.4vw,52px)}em{font-family:Georgia,serif;font-weight:400;color:#2349f7}p{max-width:48ch;color:#505452}small,label{font:12px/1.6 Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}.btn,button{display:inline-block;border:none;border-radius:30px;background:#191b1b;color:white;font:600 14px Arial;padding:15px 22px;cursor:pointer}.btn:hover,button:hover{background:#2349f7}.hero .btn{margin-top:16px}.art{position:relative;background:#2146f4;color:white;border-radius:22px;overflow:hidden}.art small{position:absolute;top:22px;left:24px}.art button{position:absolute;bottom:20px;right:20px;background:white;color:#191b1b}canvas{display:block;width:100%;aspect-ratio:1}section,article,footer{border-top:1px solid #b9bcb7}section{padding-top:42px}article{grid-template-columns: .9fr 1.1fr;padding:52px 0}article small{color:#2349f7}.demo{padding:clamp(18px,3vw,40px);background:#e4e7e1;border-radius:18px}textarea,output,pre{display:block;width:100%;padding:16px;margin:12px 0 18px;border:0;border-radius:10px;font:14px/1.6 Consolas,monospace;background:white;resize:vertical}output{white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#212528;color:#caffae;overflow:auto}#poster{background:#d1fb74;color:#17191a;border-radius:12px;padding:26px;margin-bottom:24px;overflow:hidden}#poster b{display:block;font-size:clamp(38px,6vw,88px);line-height:1.05;letter-spacing:-.08em;margin:32px 0;overflow-wrap:anywhere}input{accent-color:#2349f7;max-width:100%}input[type=text]{border:0;padding:12px;width:100%;margin:6px 0 14px;font-size:16px;border-radius:8px}#services{padding-bottom:48px}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.services b{font-size:21px}footer{font-size:14px}@media(max-width:760px){.hero,article,.services{grid-template-columns:1fr;gap:32px;padding:36px 0}nav div{gap:12px}nav strong{font-size:18px}body{font-size:16px}.services{padding:0;gap:12px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<nav id="top"><strong>Wayne Q.</strong><div><a href="#work">Projects</a><a href="#services">Services</a></div></nav>
+<main><div class="hero"><div><small>Front-end developer / Python automation</small>
+<h1>Web interfaces<br>and <em>smarter</em><br>workflows.</h1>
+<p>I'm Wayne. I build interactive websites and Python tools that take repetitive spreadsheet work off your hands.</p>
+<a class="btn" href="#work">Try my projects &nbsp; ↓</a></div>
+<div class="art"><small>01 / Generative study</small><canvas width="1100" height="1100" aria-label="An animated knotted ribbon made of fine white rings"></canvas><button id="motion">Pause Ⅱ</button></div></div>
+<section id="work"><div class="row"><h2>Selected work</h2><small>Independent projects / 01–03</small></div>
+<article><div><small>01 / JavaScript · Canvas</small><h3>Form in motion</h3><p>The artwork above draws a continuous knot from hundreds of rings. This companion layout lets you try different headlines and color combinations for a campaign page without editing code.</p><p>Change the text or drag the slider to preview a new direction.</p></div>
+<div class="demo"><div id="poster">✳ &nbsp; DESIGN FESTIVAL <b id="headline">Open Form</b>EXHIBITION &nbsp; / &nbsp; VOL. 01</div><label for="copy">Headline</label><input type="text" id="copy" maxlength="32" value="Open Form"><div class="row"><label for="hue">Background hue</label><input type="range" id="hue" min="0" max="360" value="79"></div></div></article>
+<article><div><small>02 / Browser tools · Data quality</small><h3>List cleaner</h3><p>Messy exports often contain duplicate entries and stray spaces. This tool trims each line and keeps the first spelling of each item, ignoring case.</p><p>Paste a list with one item per line. Processing stays in your browser.</p></div>
+<div class="demo"><label for="raw">Input list</label><textarea id="raw" rows="5">  North Studio
+River Works
+north studio
+Field Lab
+River Works </textarea><div class="row"><button id="clean">Clean list →</button><span id="count" role="status"></span></div><output id="out"></output></div></article>
+<article><div><small>03 / Python · CSV automation</small><h3>Weekly merge</h3><p>A reusable script combines weekly CSV exports, drops identical rows and flags mismatched headers. It uses only the Python standard library.</p><p>Put the script beside a folder named <strong>exports</strong> containing UTF-8 CSV files with matching columns. Run it with Python 3 from that directory. It creates a new merged.csv and leaves the originals intact.</p><button id="download">Download Python script ↓</button></div>
+<div class="demo"><small>Example run / sample data</small><pre>$ python merge.py
+
+exports/
+  week-01.csv    3 rows
+  week-02.csv    4 rows
+
+7 rows read
+2 duplicates removed
+5 rows saved to merged.csv</pre></div></article></section>
+<section id="services"><h2>How I can help</h2><div class="services"><div><b>Front-end development</b><p>Responsive landing pages, interactive forms and custom animations for desktop and mobile.</p></div><div><b>Python automation</b><p>Scripts to batch-process files, clean CSV exports and prepare repeatable reports.</p></div><div><b>Project handover</b><p>I use AI to assist with code and review the output against sample inputs. Deliverables can include source files, test cases and setup instructions.</p></div></div></section></main>
+<footer>Wayne Q. &nbsp; / &nbsp; Independent developer<a href="#top">Back to top ↑</a></footer>
+<script type="text/plain" id="python">from pathlib import Path
+import csv
+
+files = sorted(Path("exports").glob("*.csv"))
+if not files:
+    raise SystemExit("No CSV files in exports/")
+header, rows, total = None, {}, 0
+for path in files:
+    with path.open(encoding="utf-8-sig", newline="") as source:
+        reader = csv.reader(source, strict=True)
+        columns = next(reader, None)
+        if not columns or (header is not None and columns != header):
+            raise SystemExit(f"Missing or mismatched header in {path}")
+        header = columns
+        start = total
+        for row in reader:
+            if not row:
+                continue
+            if len(row) != len(header):
+                raise SystemExit(f"Unexpected columns in {path} at line {reader.line_num}")
+            rows[tuple(row)] = None
+            total += 1
+        print(path, total - start, "rows")
+with open("merged.csv", "x", encoding="utf-8-sig", newline="") as target:
+    writer = csv.writer(target)
+    writer.writerow(header)
+    writer.writerows(rows)
+print(total, "rows read")
+print(total - len(rows), "duplicates removed")
+print(len(rows), "rows saved to merged.csv")
+</script>
+<script>
+const $=s=>document.querySelector(s);
+$('#download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('#python').textContent],{type:'text/plain'}));a.download='merge.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('#copy').oninput=e=>$('#headline').textContent=e.target.value||'Open Form';
+$('#hue').oninput=e=>$('#poster').style.background='hsl('+e.target.value+' 92% 72%)';
+$('#clean').onclick=()=>{const seen=new Set(),items=$('#raw').value.split('\n').map(x=>x.trim()).filter(Boolean),list=items.filter(x=>{const k=x.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});$('#out').textContent=list.join('\n')||'No items';$('#count').textContent=list.length+' kept · '+(items.length-list.length)+' removed'};
+$('#clean').click();
+const ctx=$('canvas').getContext('2d'),{sin,cos,PI}=Math;
+let live=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,last=0;
+function draw(){ctx.clearRect(0,0,1100,1100);ctx.lineWidth=1.8;
+for(let i=0;i<440;i++){let t=i*PI/220,r=293+85*cos(3*t+phase),a=2*t+phase*.19,x=550+r*cos(a),y=550+r*sin(a),z=sin(3*t+phase);
+ctx.strokeStyle='rgba(255,255,246,'+(.58+.37*z)+')';ctx.beginPath();ctx.ellipse(x,y,110+32*z,64+22*z,a+t,0,2*PI);ctx.stroke()}}
+function tick(ms){if(!live)return;if(ms-last>32){phase+=.009;draw();last=ms}requestAnimationFrame(tick)}
+function start(){draw();$('#motion').textContent=live?'Pause Ⅱ':'Play ▷';if(live)requestAnimationFrame(tick)}
+$('#motion').onclick=()=>{live=!live;start()};start()
+</script></html>
